@@ -1,0 +1,38 @@
+name: Publish Shifen v1.0.0
+on:
+  push:
+    branches: [release/shifen-v1.0.0]
+    paths: [.github/workflows/shifen-v1.0.0.yml]
+permissions:
+  contents: write
+concurrency: shifen-release-v1.0.0
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Publish version and quick-start instructions
+        shell: bash
+        run: |
+          cat > release-notes.md <<'NOTES'
+          ## 拾分 1.0
+          
+          **从不会下笔，到独立拿分。** 七科示例随包提供。把自己的样卷和课件交给助手，十分钟，从眼前一道题开始。
+          
+          **怎么开始？** 在 D 盘新建一个空文件夹，比如 `D:\Shifen`。用 WorkBuddy、豆包工作、OpenCode 或 Codex 打开它，允许助手在该文件夹内读写文件、运行终端并访问 GitHub。复制下面这段发给它：
+          
+          ```text
+          请把 https://github.com/carry-yu-0239/shifen 拉到我现在打开的空文件夹，直接放在这一层，不要再建一个 shifen 子文件夹。用 Git 时，在这个文件夹执行 `git clone https://github.com/carry-yu-0239/shifen .`。拉取后先确认 `AGENTS.md` 和 `study.mjs` 就在当前文件夹，并读取 `AGENTS.md`，按里面的流程带我复习。
+          
+          请先问我最急的是哪门、哪天考。按我提供的样卷和老师要求排重点，假设我从零开始。资料没齐时，告诉我把哪些文件放进 `materials/`。给我一轮十分钟能做完的课，启动页面并把打开地址发给我。等我做完，先批改，再按我的答案出下一轮。
+          ```
+          
+          已经下载 **Source code (zip)**？解压后，直接打开能看见 `AGENTS.md` 和 `study.mjs` 的那一层，告诉助手「读这里的 `AGENTS.md`，带我开始复习」，不用再下载一遍。只想看示例，可以双击 `index.html`。
+          
+          [查看上手指南](https://github.com/carry-yu-0239/shifen/blob/v1.0.0/README.md#三步开始)
+          NOTES
+          gh release create v1.0.0 --target 6ae72b2dce5a463912336922e46b94e28e5438fe --title '拾分 1.0 · 从不会下笔，到独立拿分' --notes-file release-notes.md
+          gh release view v1.0.0 --json tagName,isDraft,url --jq 'select(.tagName=="v1.0.0" and (.isDraft|not)).url'
