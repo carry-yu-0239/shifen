@@ -1,0 +1,34 @@
+{
+  "id": "demo-web",
+  "subject": "web",
+  "title": "弹性布局实战",
+  "minutes": 4,
+  "order": 2,
+  "source": "内置示例 · 仅供体验，未对照本校考纲",
+  "cards": [
+    {
+      "id": "intro",
+      "title": "两端对齐",
+      "point": "两端对齐",
+      "type": "lesson",
+      "body": "把导航容器设为 `display:flex`。默认主轴水平，`justify-content:space-between` 把剩余空间放在子项之间。交叉轴用 `align-items:center`。",
+      "tip": "检查容器是否有足够的宽度与高度。"
+    },
+    {
+      "id": "try",
+      "title": "独立练习",
+      "point": "两端对齐",
+      "type": "code",
+      "body": "补齐样式，让标题居左、登录按钮居右，两者在 72px 高的导航栏内垂直居中。可在下方预览。",
+      "answer": " ```css\nnav { display:flex; height:72px; justify-content:space-between; align-items:center; }\n```",
+      "explain": "属性都加在父容器上。调整窗口宽度后，两端位置应保持稳定。",
+      "rubric": [
+        "父元素启用 flex",
+        "两端对齐",
+        "垂直居中且高度正确"
+      ],
+      "language": "HTML",
+      "starter": "<style>\nnav { background:#e0f5ed; }\n</style>\n<nav><b>拾分</b><button>登录</button></nav>"
+    }
+  ]
+}

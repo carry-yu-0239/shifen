@@ -1,0 +1,32 @@
+{
+  "id": "demo-db",
+  "subject": "db",
+  "title": "分组与筛选",
+  "minutes": 4,
+  "order": 2,
+  "source": "内置示例 · 仅供体验，未对照本校考纲",
+  "cards": [
+    {
+      "id": "intro",
+      "title": "WHERE 和 HAVING",
+      "point": "WHERE 和 HAVING",
+      "type": "lesson",
+      "body": "要找出平均分超过 80 的班级，先按班级分组，再判断平均分。\n\n```sql\nSELECT class, AVG(score)\nFROM marks\nGROUP BY class\nHAVING AVG(score) > 80;\n```",
+      "tip": "WHERE 筛原始行，HAVING 筛分组。"
+    },
+    {
+      "id": "try",
+      "title": "独立练习",
+      "point": "WHERE 和 HAVING",
+      "type": "short",
+      "body": "为什么把上面的条件改成分组前的 WHERE score > 80 会出错？请举一个反例。",
+      "answer": "一个班只有 60、90 两条记录。原平均分 75，应排除。先筛行只剩 90，该班会被错误保留。",
+      "explain": "聚合输入已改变。可以用一个两行小表迅速检验。",
+      "rubric": [
+        "指出筛选发生在聚合之前",
+        "构造能改变入选结果的数据",
+        "给出两种结果"
+      ]
+    }
+  ]
+}

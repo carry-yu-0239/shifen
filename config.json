@@ -1,0 +1,13 @@
+{
+  "profile": {"stage":"CS 大二，期末速成","dailyMinutes":null,"goal":null,"preferences":[]},
+  "defaultSubject": null,
+  "subjects": [
+    {"id":"algo","name":"算法设计与分析"},
+    {"id":"co","name":"计算机组成原理"},
+    {"id":"db","name":"数据库"},
+    {"id":"la","name":"线性代数"},
+    {"id":"web","name":"Web 前端"},
+    {"id":"ml","name":"机器学习"},
+    {"id":"ai","name":"人工智能"}
+  ]
+}

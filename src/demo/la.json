@@ -1,0 +1,31 @@
+{
+  "id": "demo-la",
+  "subject": "la",
+  "title": "二阶行列式",
+  "minutes": 4,
+  "order": 2,
+  "source": "内置示例 · 仅供体验，未对照本校考纲",
+  "cards": [
+    {
+      "id": "intro",
+      "title": "交叉相乘再相减",
+      "point": "交叉相乘再相减",
+      "type": "lesson",
+      "body": "给定二阶矩阵，先乘主对角线，再减去副对角线乘积。$$\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc$$\n例如第一行是 1、2，第二行是 3、4，结果为 $4-6=-2$。",
+      "tip": "交换两行，行列式变号。"
+    },
+    {
+      "id": "try",
+      "title": "独立练习",
+      "point": "交叉相乘再相减",
+      "type": "blank",
+      "body": "计算 $\\begin{vmatrix}2&-3\\\\4&1\\end{vmatrix}$。",
+      "answer": [
+        [
+          "14"
+        ]
+      ],
+      "explain": "$2\\times1-(-3)\\times4=14$，注意减去负数。"
+    }
+  ]
+}

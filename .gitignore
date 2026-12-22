@@ -1,0 +1,23 @@
+# 本地课件与由个人材料生成的课包
+/materials/**
+!/materials/**/
+!/materials/**/.gitkeep
+/material/
+/src/output/**
+!/src/output/**/
+!/src/output/**/.gitkeep
+
+# 作答、个人图片、导出和索引
+/study/*
+!/study/INDEX.md
+!/study/reviews.json
+!/study/coverage.md
+/ass/*
+!/ass/logo.svg
+!/ass/valley.svg
+*.tmp
+.env
+.env.*
+__pycache__/
+.DS_Store
+Thumbs.db
